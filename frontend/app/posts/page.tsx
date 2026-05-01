@@ -46,7 +46,7 @@ export default function PostsPage() {
       const res = await getPosts();
       setPosts(res.data);
     } catch {
-      toast.error("❌ Không thể tải danh sách bài viết!");
+      toast.error("Không thể tải danh sách bài viết!");
     } finally {
       setLoading(false);
     }
@@ -56,7 +56,7 @@ export default function PostsPage() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!form.title.trim() || !form.content.trim() || !form.author.trim()) {
-      toast.error("⚠️ Vui lòng điền đầy đủ thông tin!");
+      toast.error("Vui lòng điền đầy đủ thông tin!");
       return;
     }
 
@@ -74,14 +74,14 @@ export default function PostsPage() {
         // CREATE
         const res = await createPost(form);
         setPosts((prev) => [res.data, ...prev]);
-        toast.success("✅ Thêm bài viết thành công!");
+        toast.success("Thêm bài viết thành công!");
       }
       setForm(EMPTY_FORM);
     } catch (err: unknown) {
       const msg =
         (err as { response?: { data?: { error?: string } } })?.response?.data
           ?.error ?? "Lỗi không xác định";
-      toast.error(`❌ ${msg}`);
+      toast.error(` ${msg}`);
     } finally {
       setSubmitting(false);
     }
@@ -107,7 +107,7 @@ export default function PostsPage() {
     try {
       await deletePost(id);
       setPosts((prev) => prev.filter((p) => p.id !== id));
-      toast.success("🗑️ Xoá bài viết thành công!");
+      toast.success(" Xoá bài viết thành công!");
       if (editingId === id) {
         setEditingId(null);
         setForm(EMPTY_FORM);
@@ -116,7 +116,7 @@ export default function PostsPage() {
       const msg =
         (err as { response?: { data?: { error?: string } } })?.response?.data
           ?.error ?? "Lỗi không xác định";
-      toast.error(`❌ ${msg}`);
+      toast.error(`${msg}`);
     } finally {
       setDeletingId(null);
     }
@@ -129,7 +129,6 @@ export default function PostsPage() {
       <nav className="border-b border-white/10 bg-white/5 backdrop-blur-md sticky top-0 z-10">
         <div className="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <span className="text-2xl">📝</span>
             <span className="text-xl font-bold bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">
               Fullstack Blog
             </span>
@@ -150,12 +149,11 @@ export default function PostsPage() {
             <h2 className="text-lg font-semibold mb-5 flex items-center gap-2">
               {editingId !== null ? (
                 <>
-                  <span className="text-yellow-400">✏️</span>
+
                   Sửa bài viết #{editingId}
                 </>
               ) : (
                 <>
-                  <span>➕</span>
                   Thêm bài viết mới
                 </>
               )}
@@ -226,8 +224,8 @@ export default function PostsPage() {
                   {submitting
                     ? "Đang xử lý..."
                     : editingId !== null
-                    ? "💾 Lưu thay đổi"
-                    : "➕ Thêm bài viết"}
+                      ? "Lưu thay đổi"
+                      : "Thêm bài viết"}
                 </button>
 
                 {editingId !== null && (
@@ -249,7 +247,6 @@ export default function PostsPage() {
         <section>
           <div className="flex items-center justify-between mb-5">
             <h2 className="text-lg font-semibold flex items-center gap-2">
-              <span>📋</span>
               Danh sách bài viết
               <span className="ml-2 px-2.5 py-0.5 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 text-xs font-medium">
                 {posts.length}
@@ -261,18 +258,16 @@ export default function PostsPage() {
               disabled={loading}
               className="text-sm text-slate-400 hover:text-white flex items-center gap-1 transition-colors"
             >
-              {loading ? "⏳ Đang tải..." : "🔄 Làm mới"}
+              {loading ? " Đang tải..." : " Làm mới"}
             </button>
           </div>
 
           {loading && posts.length === 0 ? (
             <div className="text-center py-16 text-slate-500">
-              <div className="text-4xl mb-3">⏳</div>
               <p>Đang tải dữ liệu...</p>
             </div>
           ) : posts.length === 0 ? (
             <div className="text-center py-16 text-slate-500 rounded-2xl border border-dashed border-white/10">
-              <div className="text-4xl mb-3">📭</div>
               <p>Chưa có bài viết nào. Hãy thêm bài viết đầu tiên!</p>
             </div>
           ) : (
@@ -281,11 +276,10 @@ export default function PostsPage() {
                 <article
                   key={post.id}
                   id={`post-${post.id}`}
-                  className={`rounded-2xl border p-5 transition-all duration-200 ${
-                    editingId === post.id
-                      ? "border-yellow-400/50 bg-yellow-400/5"
-                      : "border-white/10 bg-white/5 hover:bg-white/8"
-                  }`}
+                  className={`rounded-2xl border p-5 transition-all duration-200 ${editingId === post.id
+                    ? "border-yellow-400/50 bg-yellow-400/5"
+                    : "border-white/10 bg-white/5 hover:bg-white/8"
+                    }`}
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex-1 min-w-0">
@@ -314,7 +308,6 @@ export default function PostsPage() {
                           {post.author}
                         </span>
                         <span className="flex items-center gap-1">
-                          <span>🕐</span>
                           {formatDate(post.updatedAt ?? post.createdAt)}
                           {post.updatedAt && (
                             <span className="text-yellow-500/70">(đã sửa)</span>
@@ -330,7 +323,7 @@ export default function PostsPage() {
                         disabled={deletingId === post.id}
                         className="px-3 py-1.5 text-xs rounded-lg bg-yellow-500/20 hover:bg-yellow-500/30 text-yellow-300 border border-yellow-400/30 transition-all duration-200 font-medium disabled:opacity-50"
                       >
-                        ✏️ Sửa
+                        Sửa
                       </button>
                       <button
                         id={`btn-delete-${post.id}`}
@@ -338,7 +331,7 @@ export default function PostsPage() {
                         disabled={deletingId === post.id}
                         className="px-3 py-1.5 text-xs rounded-lg bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-400/30 transition-all duration-200 font-medium disabled:opacity-50"
                       >
-                        {deletingId === post.id ? "⏳..." : "🗑️ Xoá"}
+                        {deletingId === post.id ? "..." : "Xoá"}
                       </button>
                     </div>
                   </div>

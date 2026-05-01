@@ -53,6 +53,13 @@ fullstack-blog/
 
 ---
 
+## 📸 Demo Screenshots
+
+![alt text](image.png)
+![alt text](image-1.png)
+![alt text](image-2.png)
+---
+
 ## 🚀 Cách chạy project
 
 ### 1. Chạy Backend (port 5000)
